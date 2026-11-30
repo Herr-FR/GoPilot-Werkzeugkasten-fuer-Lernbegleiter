@@ -19,15 +19,17 @@ Der Werkzeugkasten unterstützt Lehrkräfte, die Lernende in selbstorganisierten
 | Bereich | Inhalt |
 | --- | --- |
 | Roter Faden | Fünf Schritte für jeden Tag und den ganzen Block: Warum, Wohin, Los, Wie läuft's, Wow. Dazu Grundsätze für die Begleitung. |
-| Methoden | 50 Methodenkarten mit Ablauf, Impulsfragen, Material und Quelle. Filter nach Phase, Ziel, Dauer und Stichwort. |
+| Methoden | 59 Methodenkarten mit Ablauf, Impulsfragen, Material und Quelle. Filter nach Phase, Ziel, Dauer und Stichwort. |
+| Problem-Finder | Aus dem Lernbegleiter-Kompass: Du wählst eine Situation (Ziele und Planung, Dranbleiben, Reflexion und Feedback, große Unterschiede), die verfügbare Zeit und die Schulform. Du bekommst typische Anzeichen, Handlungsideen, Fragen und passende Methodenkarten. |
 | Wenn–dann | Acht typische Situationen („Ich habe keine Lust“, „Das bringt doch eh nichts“, …) mit Deutung, Formulierungen und passenden Methoden. |
-| Vorlagen | Elf Textvorlagen (Wochenvertrag, Lerntagebuch, Retro, Peer-Feedback, …) zum Kopieren sowie als **Word-** oder **PDF-Datei** im Stil der MMBbS. |
-| Block-Planer | Zehn Tage mit Vorschlag für jeden Schritt, frei anpassbar. |
+| Gespräch und Rolle | Coaching-Gespräch nach dem GROW-Modell mit Zeitangaben, die drei Hüte (Lehren, Begleiten, Bewerten), Grenzen der Lernbegleitung und Literaturstichworte. |
+| Vorlagen | Fünfzehn Textvorlagen (Wochenvertrag, Lernvereinbarung, Lerntagebuch, Kann-Liste, Coaching-Notiz, Retro, Peer-Feedback, …) zum Kopieren sowie als **Word-** oder **PDF-Datei** im Stil der MMBbS. |
+| Planung | Block-Planer für zehn Tage mit Vorschlag für jeden Schritt, 12-Wochen-Fahrplan zum Abhaken für dich als Lernbegleitung und ein Zeitplaner für die Frage, wie oft jede Person dran kommt. |
 | Selbst-Check | Sechs Fragen zur eigenen Haltung als Lernbegleitung. |
 
 ## Datenschutz
 
-Die Seite sendet keine Daten an einen Server. Planer-Auswahl und Selbst-Check bleiben im lokalen Speicher des eigenen Browsers. Es werden keine externen Schriften oder Skripte geladen, Word und PDF entstehen im Browser. Bitte trage in die Vorlagen keine personenbezogenen Daten ein, wenn du sie an anderer Stelle speicherst.
+Die Seite sendet keine Daten an einen Server. Planer-Auswahl, Fahrplan-Haken und Selbst-Check bleiben im lokalen Speicher des eigenen Browsers. Es werden keine externen Schriften oder Skripte geladen, Word und PDF entstehen im Browser. Bitte trage in die Vorlagen keine personenbezogenen Daten ein, wenn du sie an anderer Stelle speicherst.
 
 ## Lizenz
 
@@ -52,7 +54,9 @@ Das bedeutet in kurz:
 
 ## Quellen und Hinweise zu den Inhalten
 
-Die Methoden sind Vorschläge aus der Praxis der Lernbegleitung und stützen sich auf bekannte Konzepte, die auf den Methodenkarten genannt sind (zum Beispiel Selbstbestimmungstheorie von Deci und Ryan, Feed Up, Feed Back und Feed Forward nach Hattie und Timperley, GROW-Modell, lösungsfokussierte Beratung). Sie sind keine geprüften Studienergebnisse. Bitte an die eigene Lerngruppe anpassen.
+Die Methoden sind Vorschläge aus der Praxis der Lernbegleitung und stützen sich auf bekannte Konzepte, die auf den Methodenkarten genannt sind (zum Beispiel Selbstbestimmungstheorie von Deci und Ryan, Feed Up, Feed Back und Feed Forward nach Hattie und Timperley, GROW-Modell nach Whitmore, WOOP nach Oettingen, selbstreguliertes Lernen nach Zimmerman, lösungsfokussierte Beratung). Sie sind keine geprüften Studienergebnisse. Bitte an die eigene Lerngruppe anpassen.
+
+Der Problem-Finder, der Fahrplan, der Zeitplaner, der Gesprächsleitfaden und der Bereich „Rolle und Grenzen“ stammen aus dem **Lernbegleiter-Kompass** und wurden in den Werkzeugkasten integriert (inhaltlich übernommen, Gestaltung und Querverweise angepasst).
 
 Dieses Werkzeug wurde mit Unterstützung von Claude (Anthropic) erstellt gemeinsam mit einer Lehrkraft entwickelt.
 
