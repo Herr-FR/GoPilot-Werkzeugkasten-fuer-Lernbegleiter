@@ -758,11 +758,61 @@ function sImport(){
    lsSet("gp-strategien-v1",L);render();toast(n+" Strategien importiert")}catch(e){msg.textContent="Das war kein gültiges JSON."}
 }
 
+/* ---------------- Sicherung ---------------- */
+var BKEYS=["gp-plan-v1","gp-fahrplan-v1","gp-check-v1","gp-stolz-v1","gp-strategien-v1"];
+var BPEND=null;
+function bkMeta(){return lsGet("gp-backup-meta-v1",{})}
+function bkNow(){return new Date().toISOString()}
+function bkDate(iso){try{var d=new Date(iso);return d.toLocaleDateString("de-DE")+", "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" Uhr"}catch(e){return iso}}
+function bkHasData(){return BKEYS.some(function(k){try{return localStorage.getItem(k)!==null}catch(e){return false}})}
+function bkCollect(){var d={};BKEYS.forEach(function(k){var v=lsGet(k,undefined);if(v!==undefined)d[k]=v});return{app:"gopilot-werkzeugkasten",version:1,created:bkNow(),data:d}}
+function bkSummary(o){var d=o.data||{},p=[];
+  p.push("Eigene Strategien: "+(Array.isArray(d["gp-strategien-v1"])?d["gp-strategien-v1"].length:0));
+  p.push("Erledigte Fahrplan-Schritte: "+(d["gp-fahrplan-v1"]?Object.keys(d["gp-fahrplan-v1"]).filter(function(k){return d["gp-fahrplan-v1"][k]}).length:0));
+  p.push("Block-Planer: "+(d["gp-plan-v1"]?"angepasst":"Standard"));
+  p.push("Selbst-Check: "+(d["gp-check-v1"]?Object.keys(d["gp-check-v1"]).length+" Antworten":"keine Antworten"));
+  p.push("Stolzmoment: "+(d["gp-stolz-v1"]?"vorhanden":"leer"));return p}
+function bkClean(raw){
+  if(!raw||raw.app!=="gopilot-werkzeugkasten"||typeof raw.data!=="object"||!raw.data)throw new Error("Das ist keine GoPilot-Sicherung.");
+  var d=raw.data,o={};
+  if(Array.isArray(d["gp-plan-v1"])&&d["gp-plan-v1"].length===TAGE.length&&d["gp-plan-v1"].every(function(r){return Array.isArray(r)&&r.length===W.length&&r.every(function(i){return typeof i==="number"&&met(i)})}))o["gp-plan-v1"]=d["gp-plan-v1"];
+  if(d["gp-fahrplan-v1"]&&typeof d["gp-fahrplan-v1"]==="object"){var f={};Object.keys(d["gp-fahrplan-v1"]).forEach(function(k){if(/^\d+-\d+$/.test(k))f[k]=!!d["gp-fahrplan-v1"][k]});o["gp-fahrplan-v1"]=f}
+  if(d["gp-check-v1"]&&typeof d["gp-check-v1"]==="object"){var c={};Object.keys(d["gp-check-v1"]).forEach(function(k){var n=+d["gp-check-v1"][k];if(/^\d+$/.test(k)&&n>=1&&n<=4)c[k]=n});o["gp-check-v1"]=c}
+  if(typeof d["gp-stolz-v1"]==="string")o["gp-stolz-v1"]=d["gp-stolz-v1"].slice(0,5000);
+  if(Array.isArray(d["gp-strategien-v1"])){o["gp-strategien-v1"]=d["gp-strategien-v1"].filter(function(x){return x&&typeof x.name==="string"&&SCAT[x.cat]}).map(function(x,i){
+    return{id:String(x.id||"u"+Date.now()+"-"+i).replace(/[^\w-]/g,""),own:true,cat:x.cat,sub:String(x.sub||SUB[x.cat][0]),name:String(x.name).slice(0,200),kurz:String(x.kurz||"").slice(0,2000),wie:(Array.isArray(x.wie)?x.wie:[]).map(String).slice(0,30),wann:String(x.wann||"").slice(0,500),gp:String(x.gp||"").slice(0,2000),m:(Array.isArray(x.m)?x.m:[]).map(Number).filter(function(k){return met(k)}),a:(Array.isArray(x.a)?x.a:[]).map(String).slice(0,30),d:(Array.isArray(x.d)?x.d:[]).filter(function(y){return y&&/^https?:\/\//i.test(y.u||"")}).map(function(y){return{t:String(y.t||y.u),u:String(y.u),d:String(y.d||"")}}).slice(0,30)}})}
+  return{data:o,created:raw.created}}
+function bkApply(clean,mode){
+  var cur=lsGet("gp-strategien-v1",[]);
+  Object.keys(clean.data).forEach(function(k){
+    if(k==="gp-strategien-v1"&&mode==="merge"){var ids={};cur.forEach(function(s){ids[s.id]=1});clean.data[k].forEach(function(s){if(!ids[s.id])cur.push(s)});lsSet(k,cur)}
+    else if(mode==="merge"&&k!=="gp-strategien-v1"){var has=false;try{has=localStorage.getItem(k)!==null}catch(e){}if(!has)lsSet(k,clean.data[k])}
+    else lsSet(k,clean.data[k])});
+  PLAN=lsGet("gp-plan-v1",null)||TAGE.map(function(t){return t.d.slice()})}
+function bkBanner(){
+  if(V.view==="sicherung"||!bkHasData())return"";
+  var m=bkMeta(),age=m.last?(Date.now()-new Date(m.last).getTime())/864e5:999;
+  if(age<14)return"";
+  return'<div class="card bo" role="status"><b>Sicherung empfohlen.</b> '+(m.last?"Deine letzte Sicherung ist "+Math.floor(age)+" Tage alt.":"Du hast noch keine Sicherung angelegt.")+' Deine Eingaben liegen nur in diesem Browser. <button class="btn sm" data-act="view" data-v="sicherung">Zur Sicherung</button></div>'}
+function vSich(){
+  var m=bkMeta(),cur=bkCollect(),sm=bkSummary(cur);
+  var h='<h2>Sicherung und Wiederherstellung</h2><p class="lead">Deine Eingaben (eigene Lernstrategien, Block-Planer, Fahrplan, Selbst-Check, Stolzmoment) liegen nur im Speicher dieses Browsers. Wenn du den Browser-Speicher löschst, den Browser oder das Gerät wechselst, sind sie weg. Lege deshalb regelmäßig eine Sicherung an.</p>';
+  h+='<div class="card acc"><h3>Aktueller Stand</h3><p>Letzte Sicherung: <b>'+(m.last?esc(bkDate(m.last)):"noch nie")+'</b></p><ul>'+sm.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div>';
+  h+='<div class="card"><h3>1. Sicherung anlegen</h3><p>Speichert alles als Datei (JSON). Bewahre sie an einem sicheren Ort auf, zum Beispiel in deiner Schul- oder Cloud-Ablage.</p><div class="row">'+(DL?'<button class="btn" data-act="bkdl">Sicherung herunterladen</button>':"")+'<button class="btn sec" data-act="bkcopy">In Zwischenablage kopieren</button></div><p class="mut">Die Sicherung enthält keine Namen, außer du hast sie selbst in Texte geschrieben. Gib sie nur weiter, wenn das für dich in Ordnung ist.</p></div>';
+  h+='<div class="card"><h3>2. Wiederherstellen</h3><p>Wähle eine Sicherungsdatei oder füge den Inhalt ein. Du siehst erst eine Vorschau, bevor etwas verändert wird.</p><label for="bk-mode">Art der Wiederherstellung</label><select id="bk-mode"><option value="merge">Zusammenführen (eigene Strategien ergänzen, vorhandene Eingaben behalten)</option><option value="replace">Ersetzen (aktuelle Eingaben durch die Sicherung ersetzen)</option></select><label for="bk-file">Sicherungsdatei (.json)</label><input type="file" id="bk-file" accept=".json,application/json"><label for="bk-txt">oder Inhalt einfügen</label><textarea id="bk-txt" style="min-height:70px"></textarea><div class="row" style="margin-top:8px"><button class="btn sec" data-act="bkprev">Vorschau anzeigen</button></div><div id="bk-prev" role="status" aria-live="polite"></div></div>';
+  h+='<div class="card bo"><h3>Alle lokalen Daten löschen</h3><p>Entfernt Eingaben dieser App aus diesem Browser. Lege vorher eine Sicherung an.</p><button class="btn sec" data-act="bkwipe">Alles löschen</button></div>';
+  return h}
+function bkPreview(text){
+  var box=$("#bk-prev");BPEND=null;
+  try{var raw=JSON.parse(text),cl=bkClean(raw);if(!Object.keys(cl.data).length)throw new Error("Die Sicherung enthält keine gültigen Daten.");BPEND=cl;
+    box.innerHTML='<div class="card"><h3>Vorschau</h3><p class="mut">Erstellt am '+esc(cl.created?bkDate(cl.created):"unbekannt")+'</p><ul>'+bkSummary({data:cl.data}).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><button class="btn" data-act="bkdo">Jetzt wiederherstellen</button></div>'}
+  catch(e){box.innerHTML='<p class="mut"><b>Fehler:</b> '+esc(e.message&&e.message.indexOf("Sicherung")>=0||e.message&&e.message.indexOf("Daten")>=0?e.message:"Die Datei ist keine gültige Sicherung.")+"</p>"}}
+
 /* ---------------- Ansichten ---------------- */
 var V={view:"faden",fw:0,fz:"",fmin:0,q:"",kt:"ziele",kd:"k",kf:"dual",sc:""};
-var VIEWS=[["faden","Roter Faden"],["methoden","Methoden"],["strategien","Lernstrategien"],["finder","Problem-Finder"],["wenndann","Wenn–dann"],["gespraech","Gespräch und Rolle"],["vorlagen","Vorlagen"],["planer","Planung"],["check","Mein Selbst-Check"]];
+var VIEWS=[["faden","Roter Faden"],["methoden","Methoden"],["strategien","Lernstrategien"],["finder","Problem-Finder"],["wenndann","Wenn–dann"],["gespraech","Gespräch und Rolle"],["vorlagen","Vorlagen"],["planer","Planung"],["check","Mein Selbst-Check"],["sicherung","Sicherung"]];
 function nav(){$("#nav").innerHTML=VIEWS.map(function(v){return'<button data-act="view" data-v="'+v[0]+'" aria-current="'+(V.view===v[0])+'">'+v[1]+"</button>"}).join("")}
-function render(){nav();$("#main").innerHTML=({faden:vFaden,methoden:vMet,strategien:vStr,finder:vFinder,wenndann:vWenn,gespraech:vGespraech,vorlagen:vVor,planer:vPlan,check:vCheck})[V.view]();if(V.view==="vorlagen")fillVor();if(V.view==="planer")calcZeit()}
+function render(){nav();$("#main").innerHTML=({faden:vFaden,methoden:vMet,strategien:vStr,finder:vFinder,wenndann:vWenn,gespraech:vGespraech,vorlagen:vVor,planer:vPlan,check:vCheck,sicherung:vSich})[V.view]();$("#main").insertAdjacentHTML("afterbegin",bkBanner());if(V.view==="vorlagen")fillVor();if(V.view==="planer")calcZeit()}
 
 function vFaden(){
   var h='<h2>Der rote Faden: Warum, Wohin, Los, Wie läuft’s, Wow</h2><p class="lead">Ein GoPilot-Tag und der ganze Block folgen demselben Weg. Wenn du dich im Alltag verlierst, frag dich: An welchem Schritt sind wir gerade?</p>';
@@ -866,6 +916,11 @@ document.addEventListener("click",function(ev){
     case"view":V.view=el.dataset.v;render();window.scrollTo(0,0);break;
     case"tomet":V.view="methoden";V.fw=+el.dataset.w;V.fz="";V.fmin=0;V.q="";render();window.scrollTo(0,0);break;
     case"gomet":V.view="methoden";V.fw=0;V.fz="";V.fmin=0;V.q="";render();var d=$("#m"+el.dataset.id);if(d){d.open=true;d.scrollIntoView({block:"center"})}break;
+    case"bkdl":var bj=JSON.stringify(bkCollect(),null,1),bd=new Date().toISOString().slice(0,10);DL.save({filename:"GoPilot_Sicherung_"+bd+".json",data:new Blob([bj],{type:"application/json"})}).then(function(){var mm=bkMeta();mm.last=bkNow();lsSet("gp-backup-meta-v1",mm);render();toast("Sicherung gespeichert")});break;
+    case"bkcopy":copyText(JSON.stringify(bkCollect(),null,1));var m2=bkMeta();m2.last=bkNow();lsSet("gp-backup-meta-v1",m2);break;
+    case"bkprev":bkPreview($("#bk-txt").value.trim());break;
+    case"bkdo":if(BPEND){bkApply(BPEND,$("#bk-mode").value);BPEND=null;render();toast("Wiederhergestellt")}break;
+    case"bkwipe":if(el.dataset.confirm!=="1"){el.dataset.confirm="1";el.textContent="Wirklich alles löschen? Nochmal klicken";break}BKEYS.concat(["gp-backup-meta-v1"]).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});PLAN=TAGE.map(function(t){return t.d.slice()});render();toast("Gelöscht");break;
     case"sc":V.sc=el.dataset.v;render();break;
     case"gostr":V.view="strategien";V.sc="";render();var sd=document.getElementById("s-"+el.dataset.id);if(sd){sd.open=true;sd.scrollIntoView({block:"center"})}break;
     case"saddsrc":var cn=document.getElementById("sf-"+el.dataset.v);cn.insertAdjacentHTML("beforeend",el.dataset.v==="a"?rowA():rowD());break;
@@ -889,7 +944,7 @@ document.addEventListener("click",function(ev){
     case"chk":var c=lsGet("gp-check-v1",{});c[el.dataset.i]=+el.dataset.n;lsSet("gp-check-v1",c);render();break;
   }
 });
-document.addEventListener("change",function(ev){var el=ev.target;if(el.dataset&&el.dataset.c){var d=lsGet("gp-fahrplan-v1",{});d[el.dataset.c]=el.checked;lsSet("gp-fahrplan-v1",d);var all=document.querySelectorAll("[data-c]"),n=0;all.forEach(function(x){if(x.checked)n++});$("#fpp").value=n;$("#fpn").innerHTML="<b>"+n+" von "+all.length+" Schritten erledigt</b>";return}if(el.id==="sf-cat"){document.getElementById("sf-sub").innerHTML=optList(SUB[el.value]);return}if(el.dataset&&el.dataset.act==="plan"){PLAN[+el.dataset.i][+el.dataset.j]=+el.value;lsSet("gp-plan-v1",PLAN);render()}});
+document.addEventListener("change",function(ev){var el=ev.target;if(el.dataset&&el.dataset.c){var d=lsGet("gp-fahrplan-v1",{});d[el.dataset.c]=el.checked;lsSet("gp-fahrplan-v1",d);var all=document.querySelectorAll("[data-c]"),n=0;all.forEach(function(x){if(x.checked)n++});$("#fpp").value=n;$("#fpn").innerHTML="<b>"+n+" von "+all.length+" Schritten erledigt</b>";return}if(el.id==="bk-file"){var fl=el.files&&el.files[0];if(fl){var fr=new FileReader();fr.onload=function(){$("#bk-txt").value=String(fr.result);bkPreview(String(fr.result).trim())};fr.readAsText(fl)}return}if(el.id==="sf-cat"){document.getElementById("sf-sub").innerHTML=optList(SUB[el.value]);return}if(el.dataset&&el.dataset.act==="plan"){PLAN[+el.dataset.i][+el.dataset.j]=+el.value;lsSet("gp-plan-v1",PLAN);render()}});
 document.addEventListener("input",function(ev){var el=ev.target;
   if(el.id==="za"||el.id==="zb"||el.id==="zc"){calcZeit();return}
   if(el.id==="q"){V.q=el.value;var L=filtered();$("#mlist").innerHTML=L.map(card).join("");$("#cnt").textContent=L.length+" Treffer"}
