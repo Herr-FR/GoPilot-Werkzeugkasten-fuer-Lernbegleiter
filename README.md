@@ -19,11 +19,12 @@ Der Werkzeugkasten unterstützt Lehrkräfte, die Lernende in selbstorganisierten
 | Bereich | Inhalt |
 | --- | --- |
 | Roter Faden | Fünf Schritte für jeden Tag und den ganzen Block: Warum, Wohin, Los, Wie läuft's, Wow. Dazu Grundsätze für die Begleitung. |
-| Methoden | 59 Methodenkarten mit Ablauf, Impulsfragen, Material und Quelle. Filter nach Phase, Ziel, Dauer und Stichwort. |
+| Lernstrategien | 23 Strategien in den drei Gruppen Metakognitive, Kognitive und Ressourcenmanagement-Strategien (Taxonomie der MMBbS), jeweils mit Ablauf, Hinweisen für die Lernbegleitung, passenden Methoden sowie analogen und digitalen Quellen. Über ein Formular fügst du eigene Strategien mit Quellenangaben hinzu (lokal gespeichert, Export und Import als JSON). Die Strategien sind auch bei Methoden, im Problem-Finder, im Roten Faden und in der Planung verlinkt. |
+| Methoden | 63 Methodenkarten mit Ablauf, Impulsfragen, Material und Quelle. Filter nach Phase, Ziel, Dauer und Stichwort. |
 | Problem-Finder | Aus dem Lernbegleiter-Kompass: Du wählst eine Situation (Ziele und Planung, Dranbleiben, Reflexion und Feedback, große Unterschiede), die verfügbare Zeit und die Schulform. Du bekommst typische Anzeichen, Handlungsideen, Fragen und passende Methodenkarten. |
 | Wenn–dann | Acht typische Situationen („Ich habe keine Lust“, „Das bringt doch eh nichts“, …) mit Deutung, Formulierungen und passenden Methoden. |
 | Gespräch und Rolle | Coaching-Gespräch nach dem GROW-Modell mit Zeitangaben, die drei Hüte (Lehren, Begleiten, Bewerten), Grenzen der Lernbegleitung und Literaturstichworte. |
-| Vorlagen | Fünfzehn Textvorlagen (Wochenvertrag, Lernvereinbarung, Lerntagebuch, Kann-Liste, Coaching-Notiz, Retro, Peer-Feedback, …) zum Kopieren sowie als **Word-** oder **PDF-Datei** im Stil der MMBbS. |
+| Vorlagen | Siebzehn Textvorlagen (Wochenvertrag, Lernbericht, Strategie-Experiment, Lernvereinbarung, Lerntagebuch, Kann-Liste, Coaching-Notiz, Retro, Peer-Feedback, …) zum Kopieren sowie als **Word-** oder **PDF-Datei** im Stil der MMBbS. |
 | Planung | Block-Planer für zehn Tage mit Vorschlag für jeden Schritt, 12-Wochen-Fahrplan zum Abhaken für dich als Lernbegleitung und ein Zeitplaner für die Frage, wie oft jede Person dran kommt. |
 | Selbst-Check | Sechs Fragen zur eigenen Haltung als Lernbegleitung. |
 
@@ -63,3 +64,8 @@ Dieses Werkzeug wurde mit Unterstützung von Claude (Anthropic) erstellt gemeins
 ## Lokal nutzen
 
 `index.html` im Browser öffnen. Ein Server ist nicht nötig.
+
+
+## Quellen der Lernstrategien
+
+Grundlage ist das MMBbS-Dokument „Lernstrategien und Lernmethoden“ sowie Literatur, die an jeder Strategie angegeben ist (unter anderem Wild und Schiefele 1994, Dunlosky et al. 2013, Zimmerman 2000, Hattie und Timperley 2007). Digitale Quellen wurden am 01.12.2026 abgerufen. Autorenangaben aus dem MMBbS-Dokument ohne Titel sind als solche gekennzeichnet und sollten vor einer Veröffentlichung ergänzt werden.
