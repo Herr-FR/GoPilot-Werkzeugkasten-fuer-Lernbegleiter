@@ -73,6 +73,15 @@ tr:nth-child(even) td{background:var(--gr)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bd);color:#fff;padding:10px 18px;border-radius:8px;z-index:30}
 .planrow select{min-width:0;font-size:14px;padding:6px 4px}.planrow td{min-width:150px}.planrow td:first-child{min-width:110px}
 .range{width:100%}
+.sc{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:6px;color:#fff;font-weight:700;font-size:13px;padding:0 6px}
+.sc-m{background:var(--bo)}.sc-k{background:var(--bd)}.sc-r{background:#2b6f5c}
+h3.sub{margin:16px 0 6px;font-size:17px;border-bottom:2px solid var(--bh);padding-bottom:3px}
+.srcs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:10px}
+.srcs ul{font-size:14px;padding-left:18px}.srcs a{color:var(--bd);word-break:break-word}
+.srow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}.srow input{flex:1 1 150px;min-width:120px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+select[multiple]{width:100%;font:inherit;padding:6px;border:2px solid var(--bh);border-radius:8px}
+.stb{margin-top:8px}
 </style>
 </head>
 <body>
@@ -419,6 +428,26 @@ var MET=[
   s:["Zwei Fragen: Was hilft dir an der Lernbegleitung? Was nervt?","Anonym auf Zetteln oder im Moodle-Feedback.","Du liest vor und fasst Gemeinsamkeiten zusammen.","Eine Sache, die du behältst, und eine, die du änderst, laut ankündigen."],
   i:["Was soll ich unbedingt weitermachen?","Was würde dir die Arbeit erleichtern?"],
   m:"Zettel oder Moodle-Feedback",q:"Praxis, Feedback an die Lehrkraft"}
+ ,{id:60,name:"Check-in: Start–Stop–Continue",w:1,min:5,z:["Reflexion","Motivation"],wer:"Einzeln",
+  kurz:"Zu Wochenbeginn drei Fragen: Was gehe ich neu an, was lasse ich, was behalte ich?",
+  s:["Jede Person schreibt drei Spalten: Start, Stop, Continue.","Start: Was muss ich diese Woche neu angehen?","Stop: Was hat mich letzte Woche aufgehalten?","Continue: Was lief gut und bleibt?","Je Spalte höchstens zwei Stichworte; ein Punkt wird zum Wochenziel."],
+  i:["Was würdest du diese Woche anders machen?","Was hat dir letzte Woche geholfen?"],
+  m:"Lernbericht (Vorlage) oder Moodle-Feld",q:"MMBbS Druckvorlage Lernbericht; Check-in im GoPilot-Methodenhandbuch"},
+ {id:61,name:"Check-out: Lernbericht",w:5,min:10,z:["Reflexion","Sinn"],wer:"Einzeln",
+  kurz:"Am Wochenende festhalten, welche Aufgaben gelungen sind, wo gearbeitet wurde und was offen bleibt.",
+  s:["Pro Aufgabe: Titel, Fälligkeit, geplantes Bearbeitungsdatum.","Ich notiere Raum und Arbeitsweise und ob ich ein KI-Tool genutzt habe.","Ich schätze: gar nicht, teilweise, komplett gelöst.","Ich schreibe auf, was noch offen ist.","Im Gespräch wählen wir einen Punkt für nächste Woche."],
+  i:["Wo hast du am besten gearbeitet?","Wofür hast du das KI-Tool genutzt, und was hast du selbst gedacht?","Was nimmst du als Nächstes mit?"],
+  m:"Vorlage „Lernbericht“ (Reiter Vorlagen)",q:"MMBbS Druckvorlage Lernbericht"},
+ {id:62,name:"Handy-Parkplatz und Fokus-Zone",w:3,min:5,z:["Spaß","Motivation"],wer:"Alle",
+  kurz:"Freiwillig das Handy für einen Arbeitsblock außer Sichtweite legen und danach auswerten.",
+  s:["Du stellst das Angebot vor: ein Block ohne Handy in Sichtweite.","Wer mitmacht, legt es an den Parkplatz oder in die Tasche.","Block arbeiten (zum Beispiel 25 Minuten).","In der Pause darf nachgesehen werden.","Kurz auswerten: Was war anders?"],
+  i:["Wie viel hast du in dem Block geschafft?","Was ist dir schwergefallen?"],
+  m:"Box oder Ablage, Timer",q:"Ward et al. (2017), siehe Lernstrategien"},
+ {id:63,name:"Das kann ich noch nicht",w:4,min:3,z:["Motivation","Reflexion"],wer:"Einzeln oder Tandem",
+  kurz:"Aus „Das kann ich nicht“ ein „noch nicht“ mit nächstem Schritt machen.",
+  s:["Du hörst den Satz „Das kann ich nicht“.","Du spiegelst: „Das kannst du noch nicht.“","Du fragst: Was hast du schon versucht? Was ist ein kleiner nächster Schritt?","Der Schritt wird notiert und später angeschaut."],
+  i:["Was kannst du schon davon?","Wer oder was könnte dir helfen?"],
+  m:"Keins",q:"Dweck (2006), siehe Lernstrategien"}
 ];
 var SIT=[
  {s:"„Ich habe keine Lust.“",b:"Oft steckt dahinter: Ich sehe den Sinn nicht, oder ich traue mir die Aufgabe nicht zu.",say:["„Okay, danke fürs Ehrlichsein. Was genau nervt gerade?“","„Auf einer Skala von 1 bis 10, wie viel Lust hast du? Was wäre ein Punkt mehr?“"],no:["„Dann reiß dich mal zusammen.“","„Das gehört halt dazu.“"],m:[8,1]},
@@ -461,6 +490,10 @@ var VOR=[
   text:"Selbsteinschätzung (Kann-Liste)\n\nKürzel: ______   Lernsituation: ______\n\n++ sicher   + meist   o mit Hilfe   - noch nicht\n\nIch kann ...                          ++   +   o   -\n1. ______________________________    [ ] [ ] [ ] [ ]\n2. ______________________________    [ ] [ ] [ ] [ ]\n3. ______________________________    [ ] [ ] [ ] [ ]\n4. ______________________________    [ ] [ ] [ ] [ ]\n\nDaran arbeite ich als Nächstes: ________________"},
  {id:"t15",name:"Coaching-Notiz (für die Lehrkraft)",use:"Nach einem Gespräch, nur Kürzel verwenden",
   text:"Coaching-Notiz (für die Lehrkraft)\n\nKürzel: ______   Datum: ______   Dauer: ____ Min.\n\nAnliegen: ______________________________\nStärken, was klappt: _______________________\nVereinbarter Schritt (bis wann): ______________\nMeine Zusage: ___________________________\nWiedervorlage: ______"}
+ ,{id:"t16",name:"Lernbericht (Woche)",use:"Check-in am Wochenbeginn, Aufgabenpakete, Check-out; nach der MMBbS-Druckvorlage",
+  text:"Lernbericht\n\nName: ______________   Zeitraum (TT.MM.-TT.MM.JJ): ______________\n\nCheck-in (Start-Stop-Continue)\nStart: Was muss ich in dieser Woche neu angehen?\n______________________________________________\nStop: Was hat mich letzte Woche aufgehalten?\n______________________________________________\nContinue: Was lief gut und wird beibehalten?\n______________________________________________\n\nAufgabenpaket 1\nAufgabe (LF/Fach/Aufgabentitel): ______________________\nFälligkeitsdatum: ________   Geplantes Bearbeitungsdatum: ________\nIch habe die Aufgabe in folgendem Raum bearbeitet: ______________\nIch habe die Aufgabe bearbeitet mit: ______________\nDie Lösung der (Teil-)Aufgabe gelang mir:  [ ] gar nicht  [ ] teilweise  [ ] komplett\nZur Lösung habe ich ein KI-Tool genutzt:  [ ] ja  [ ] nein\nDas ist bei der Lösung noch offen: ______________________\n\nAufgabenpaket 2\nAufgabe (LF/Fach/Aufgabentitel): ______________________\nFälligkeitsdatum: ________   Geplantes Bearbeitungsdatum: ________\nIch habe die Aufgabe in folgendem Raum bearbeitet: ______________\nIch habe die Aufgabe bearbeitet mit: ______________\nDie Lösung der (Teil-)Aufgabe gelang mir:  [ ] gar nicht  [ ] teilweise  [ ] komplett\nZur Lösung habe ich ein KI-Tool genutzt:  [ ] ja  [ ] nein\nDas ist bei der Lösung noch offen: ______________________\n\nCheck-out\nDas nehme ich mir für nächste Woche vor: ______________________"},
+ {id:"t17",name:"Strategie-Experiment",use:"Eine Lernstrategie eine Woche ausprobieren und auswerten",
+  text:"Mein Strategie-Experiment\n\nName: ______________   Woche: ______________\n\nStrategie, die ich ausprobiere (zum Beispiel Active Recall, Pomodoro, Cornell):\n______________________________________________\n\nWarum diese? Was will ich damit verbessern?\n______________________________________________\n\nSo setze ich sie ein (Wann, wo, wie oft):\n______________________________________________\n\nNach der Woche:\nWas hat sich verändert? ______________________\nWas hat mir geholfen, was war schwierig? ______________________\nIch bleibe dabei  [ ]   Ich passe an  [ ]   Ich probiere eine andere  [ ]\nMein nächster Schritt: ______________________"}
 ];
 var HALT=[
  "Ich habe heute jede Person mit Namen angesprochen.",
@@ -478,19 +511,19 @@ function met(id){return MET.filter(function(m){return m.id===id})[0]}
 
 /* ---------------- Lernbegleiter-Kompass (integriert) ---------------- */
 var KT={
- ziele:{n:"Ziele und Planung",sign:"Fängt spät an, weiß nicht, womit; Aufgaben bleiben halb fertig.",
+ ziele:{str:["smart","visioning","planen","kanban","abc"],n:"Ziele und Planung",sign:"Fängt spät an, weiß nicht, womit; Aufgaben bleiben halb fertig.",
   q:["Was willst du am Ende dieser Stunde oder Woche können oder fertig haben?","Woran merkst du, dass du es geschafft hast?","Was ist dein erster Schritt, und wann machst du ihn?"],
   m:{k:["Ein-Satz-Ziel: „Bis zum Stundenende kann ich …“ auf einen Zettel an den Platz","Erster-Schritt-Frage und nach 10 Minuten kurz nachsehen"],m:["SMART-Ziel gemeinsam formulieren","Aufgabe in 3 bis 5 Teilschritte zerlegen und Zeiten schätzen"],l:["Lernvereinbarung abschließen (siehe Vorlagen)","Wochenplan oder Kanban-Board einrichten: Offen, In Arbeit, Fertig"]},
   cards:[6,32,33,57]},
- dran:{n:"Dranbleiben",sign:"Gibt bei Hürden auf, lenkt sich ab, wartet auf Hilfe.",
+ dran:{str:["pomo","detox","growth","buddy"],n:"Dranbleiben",sign:"Gibt bei Hürden auf, lenkt sich ab, wartet auf Hilfe.",
   q:["Auf einer Skala von 1 bis 10: Wie sicher bist du, dass du das schaffst? Warum nicht eine Zahl niedriger?","Was hat dir beim letzten Mal geholfen, als du festhingst?","Wenn die Hürde wieder auftaucht: Was tust du dann?"],
   m:{k:["Stärke benennen: konkret sagen, was gerade gut klappt","„3 vor mir“: erst Material, Notizen, Mitschüler, dann Lehrkraft"],m:["WOOP: Wunsch, Ergebnis, Hindernis, Plan","Wenn-dann-Plan: „Wenn ich nicht weiterkomme, dann …“"],l:["Ressourcen-Gespräch: Stärken, Unterstützer, frühere Erfolge sammeln","Hürden analysieren und eine Veränderung für 2 Wochen testen"]},
   cards:[22,20,8,51,52]},
- refl:{n:"Reflexion und Feedback",sign:"Schätzt den eigenen Stand falsch ein, schaut nur auf die Note.",
+ refl:{str:["reflex","selbst","buddy","recall"],n:"Reflexion und Feedback",sign:"Schätzt den eigenen Stand falsch ein, schaut nur auf die Note.",
   q:["Wo willst du hin? (Feed Up)","Wo stehst du gerade, und woran siehst du das? (Feedback)","Was ist dein nächster Schritt? (Feed Forward)"],
   m:{k:["Ampelkarte oder Daumen zu einer konkreten Kompetenz","Exit-Ticket: eine Sache verstanden, eine offene Frage"],m:["Kann-Liste ausfüllen und mit deinem Eindruck vergleichen","Peer-Feedback mit Kriterien: eine Stärke, ein nächster Schritt"],l:["Lerntagebuch gemeinsam durchsehen und Muster suchen","Portfolio-Gespräch: Die Person wählt zwei Arbeiten und erklärt ihren Fortschritt"]},
   cards:[17,23,56,21,35,58,55]},
- diff:{n:"Große Unterschiede",sign:"Einige sind längst fertig, andere noch beim Einstieg.",
+ diff:{str:["sozial","recall","spaced","buddy"],n:"Große Unterschiede",sign:"Einige sind längst fertig, andere noch beim Einstieg.",
   q:["Welches Niveau traust du dir heute zu, und was wäre die nächste Stufe?","Was brauchst du, um allein weiterzuarbeiten?","Wem könntest du etwas erklären, oder wen könntest du fragen?"],
   m:{k:["Gestufte Hilfekarten auslegen","Pflicht-, Wahl- und Zusatzaufgaben sichtbar trennen"],m:["Kleingruppen-Input für alle mit derselben Hürde, die anderen arbeiten weiter","Lerntandems mit klaren Rollen"],l:["Individuellen Lernpfad aus der Kann-Liste ableiten","Herausforderndes Zusatzprojekt oder Fördermaterial vereinbaren"]},
   cards:[7,53,54,14,13]}
@@ -504,15 +537,236 @@ var KPH=[
  ["Woche 9 bis 12: Auswerten und anpassen",["Zweite Selbsteinschätzung und Vergleich mit der ersten","Kurze anonyme Befragung: Was hilft, was nervt?","Mit Kollegin oder Kollege kollegial hospitieren oder Fall besprechen","Entscheiden: Was behalte ich, was streiche ich, was ändere ich?"]]];
 var GROW=[["Ankommen (1 Min.)","Wie läuft es gerade? Worüber möchtest du heute sprechen?"],["Goal, Ziel (2 Min.)","Was soll nach diesem Gespräch klarer sein? Was willst du erreichen, bis wann?"],["Reality, Stand (3 Min.)","Wie ist es im Moment? Was hast du schon versucht? Was klappt bereits?"],["Options, Möglichkeiten (2 Min.)","Was könntest du tun? Und was noch? Was würdest du einem Freund raten?"],["Will, Vereinbarung (2 Min.)","Was tust du konkret, bis wann? Wie sicher bist du (1 bis 10)? Wann schauen wir wieder drauf?"]];
 
+/* ---------------- Lernstrategien ---------------- */
+var SCAT={m:"Metakognitive Strategien",k:"Kognitive Strategien",r:"Ressourcenmanagement (Stützstrategien)"};
+var SCATD={
+ m:"Steuern und überwachen den Lernprozess: Ziele setzen, planen, den eigenen Stand prüfen und nachsteuern. Sie sichern, dass kognitive Strategien passend eingesetzt werden (Rost & Sparfeld, 2017; Hasselhorn & Gold, 2017).",
+ k:"Dienen dazu, Informationen aufzunehmen, zu verarbeiten, zu speichern und abzurufen: ordnen (Organisation), verknüpfen (Elaboration), einprägen (Wiederholung), gemeinsam erarbeiten (Soziale Strategien) (Friedrich & Mandl, 2005).",
+ r:"Schaffen optimale Rahmenbedingungen, damit die anderen Strategien wirken: externe Ressourcen (Lernraum, Informationen) und interne Ressourcen (Zeit, Gefühle) (Danserau, 1978; Weinstein & Mayer, 1986; Koch, 2019)."};
+var SUB={m:["Zielsetzung","Planen","Selbstüberprüfung und Reflexion"],k:["Organisation","Elaboration","Wiederholung","Soziale Strategien"],r:["Lernraum und Arbeitsplatz","Informationsmanagement","Zeitmanagement","Affektive Strategien"]};
+var SQ={
+ wild:"Wild, K.-P. & Schiefele, U. (1994): Lernstrategien im Studium: Ergebnisse zur Faktorenstruktur und Reliabilität eines neuen Fragebogens. Zeitschrift für Differentielle und Diagnostische Psychologie, 15(4), 185–200.",
+ dun:"Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. & Willingham, D. T. (2013): Improving Students’ Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology. Psychological Science in the Public Interest, 14(1), 4–58.",
+ zim:"Zimmerman, B. J. (2000): Attaining self-regulation: A social cognitive perspective. In M. Boekaerts, P. R. Pintrich & M. Zeidner (Hrsg.), Handbook of Self-Regulation (S. 13–39). Academic Press.",
+ ht:"Hattie, J. & Timperley, H. (2007): The power of feedback. Review of Educational Research, 77(1), 81–112.",
+ rk:"Roediger, H. L. & Karpicke, J. D. (2006): Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.",
+ doran:"Doran, G. T. (1981): There’s a S.M.A.R.T. way to write management’s goals and objectives. Management Review, 70(11), 35–36.",
+ pauk:"Pauk, W. (1962): How to Study in College. Houghton Mifflin.",
+ leit:"Leitner, S. (1972): So lernt man lernen. Herder.",
+ nov:"Novak, J. D. & Gowin, D. B. (1984): Learning How to Learn. Cambridge University Press.",
+ tr:"Thomas, E. L. & Robinson, H. A. (1972): Improving Reading in Every Class: A Sourcebook for Teachers. Allyn & Bacon.",
+ dweck:"Dweck, C. S. (2006): Mindset: The New Psychology of Success. Random House.",
+ oett:"Oettingen, G. (2014): Rethinking Positive Thinking: Inside the New Science of Motivation. Current.",
+ ward:"Ward, A. F., Duke, K., Gneezy, A. & Bos, M. W. (2017): Brain drain: The mere presence of one’s own smartphone reduces available cognitive capacity. Journal of the Association for Consumer Research, 2(2), 140–154.",
+ ebb:"Ebbinghaus, H. (1885): Über das Gedächtnis. Untersuchungen zur experimentellen Psychologie. Duncker & Humblot.",
+ dr:"Deci, E. L. & Ryan, R. M. (1993): Die Selbstbestimmungstheorie der Motivation und ihre Bedeutung für die Pädagogik. Zeitschrift für Pädagogik, 39(2), 223–238.",
+ cir:"Cirillo, F. (2018): The Pomodoro Technique. Currency.",
+ pdf:"Angabe aus dem MMBbS-Dokument „Lernstrategien und Lernmethoden“ (nur Autor und Jahr, Titel dort nicht genannt): Friedrich & Mandl (2005); Hasselhorn & Labhun (2010); Hasselhorn & Gold (2017); Rost & Sparfeld (2017); Koch (2019); Danserau (1978); Weinstein & Mayer (1986)."
+};
+var SD={
+ aps:{t:"Association for Psychological Science: Which Study Strategies Make the Grade? (Zusammenfassung zu Dunlosky et al.)",u:"https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html"},
+ wild:{t:"Wild & Schiefele (1994) als PDF, Universität Potsdam",u:"https://publishup.uni-potsdam.de/files/3182/schiefele1994_15.pdf"},
+ perels:{t:"Perels: Selbstreguliertes Lernen, Hessisches Kultusministerium (IQ)",u:"https://kultus.hessen.de/sites/kultus.hessen.de/files/2021-08/selbstreguliertes_lernen.pdf"},
+ tum:{t:"TUM: Selbstreguliertes Lernen mit digitalen Medien, Phasenmodell nach Zimmerman",u:"https://epub.ub.uni-muenchen.de/93846/1/03_Selbstreguliertes%20Lernen%20mit%20digitalen%20Medien_Anwendungsbeispiele.pdf"},
+ mu1:{t:"meinUnterricht: Lernmethoden (u. a. Cornell-Notizen)",u:"https://www.meinunterricht.de/blog/lernmethoden/"},
+ mu2:{t:"meinUnterricht: Lernen lernen, Lernstrategien (u. a. Leitner-System)",u:"https://www.meinunterricht.de/blog/lernstrategien/"},
+ kb:{t:"Karrierebibel: 12 Lernmethoden (u. a. PQ4R, Feynman, Loci)",u:"https://karrierebibel.de/lernmethoden/"},
+ sf:{t:"Studyflix: Lernmethoden (Active Recall, Interleaving, Cornell, Feynman)",u:"https://studyflix.de/studientipps/lernmethoden-4774"}
+};
+function S(id,cat,sub,name,kurz,wie,wann,gp,m,a,d){return{id:id,cat:cat,sub:sub,name:name,kurz:kurz,wie:wie,wann:wann,gp:gp,m:m,a:a,d:d}}
+var STR=[
+ S("smart","m","Zielsetzung","SMART-Ziel","Ein Ziel so formulieren, dass es konkret, messbar und in der Zeit machbar ist.",
+  ["Ich schreibe auf, was ich erreichen will (konkret statt „besser werden“).","Ich lege fest, woran ich es messe (Beweis, Ergebnis, Quiz).","Ich prüfe: Ist es für mich erreichbar und wichtig, und bis wann?","Ich hänge das Ziel sichtbar an meinen Platz."],
+  "Zu Beginn einer Stunde oder Woche; besonders bei Lernenden, die spät anfangen oder halbe Aufgaben liegen lassen.",
+  "Nutze den Zielsatz mit Beweis (Methode 6) als Kurzform. Die Abkürzung SMART ist eine Merkhilfe, keine Pflichtformel. Wichtig ist, dass die Lernenden ihr Ziel selbst formulieren.",
+  [6,35,32,9],[SQ.doran,SQ.zim,SQ.pdf],[SD.perels,SD.tum]),
+ S("visioning","m","Zielsetzung","Visioning: Zukunftsbild","Sich ein erwünschtes Ergebnis lebendig vorstellen und daraus ein nächstes Ziel ableiten.",
+  ["Ich stelle mir vor: Es ist in einem Jahr und ich bin mit meiner Ausbildung zufrieden. Was sehe ich?","Ich schreibe auf, was dafür in den nächsten Wochen anders sein müsste.","Ich wähle einen ersten Schritt für diese Woche."],
+  "Beim Einstieg in den Block, bei Sinnfragen („Wofür das alles?“).",
+  "Verknüpfe das Zukunftsbild mit einem Hindernis-Check, damit es nicht beim Wunschdenken bleibt (WOOP, Methode 51; Oettingen, 2014).",
+  [29,4,51,5],[SQ.oett,SQ.dr,SQ.pdf],[SD.tum]),
+ S("planen","m","Planen","Wochenplanung mit Lerntagebuch","Aufgaben in Schritte teilen, Zeiten schätzen und Erledigtes festhalten.",
+  ["Ich liste die Aufgaben der Woche mit Abgabedatum.","Ich teile große Aufgaben in 3 bis 5 Schritte und schätze die Zeit.","Ich trage ein, wann ich was bearbeite.","Abends notiere ich in zwei Sätzen, was geklappt hat und was nicht."],
+  "Montag und bei jeder größeren Aufgabe; wirksam, wenn Lernende regelmäßig mehr planen als schaffen.",
+  "Der Planer in diesem Werkzeugkasten (Reiter Planung) und die Vorlage „Lernbericht“ passen direkt dazu. Schau mit den Lernenden auf Muster, nicht auf Fehler.",
+  [9,33,58,60],[SQ.zim,SQ.wild,SQ.pdf],[SD.perels,SD.tum]),
+ S("kanban","m","Planen","Kanban-Board","Aufgaben in Spalten (Geplant, In Arbeit, Fertig) sichtbar machen und die Zahl der laufenden Aufgaben begrenzen.",
+  ["Ich schreibe jede Aufgabe auf eine Karte.","Ich lege die Karten in Spalten: Geplant, In Arbeit, Fertig.","Ich erlaube mir höchstens zwei Karten in „In Arbeit“.","Fertige Karten wandern nach rechts, das ist mein sichtbarer Fortschritt."],
+  "Bei vielen parallelen Aufgaben und wenn Lernende den Überblick verlieren.",
+  "Funktioniert analog an der Wand oder digital im Moodle-Kurs. Die Begrenzung der laufenden Aufgaben ist der eigentliche Lerneffekt.",
+  [57,38],["Anderson, D. J. (2010): Kanban. Successful Evolutionary Change for Your Technology Business. Blue Hole Press.",SQ.pdf],[]),
+ S("reflex","m","Selbstüberprüfung und Reflexion","Lerntagebuch und Journal","Regelmäßig kurz festhalten, was ich gelernt habe, wie ich gelernt habe und was ich ändere.",
+  ["Ich beantworte drei Fragen: Was habe ich geschafft? Was hat geholfen oder gestört? Was ändere ich?","Ich schreibe in ganzen Sätzen, aber höchstens fünf Minuten.","Einmal pro Woche lese ich meine Einträge und suche ein Muster."],
+  "Täglich am Ende der GoPilot-Stunde oder wöchentlich; entscheidend ist die Regelmäßigkeit.",
+  "Reflexion gehört zur dritten Phase im Modell nach Zimmerman (Vorausschau, Handlung, Selbstreflexion). Gib den Lernenden die Fragen vor, bis sie eigene finden. Lies nur mit Erlaubnis mit.",
+  [58,23,24,61],[SQ.zim,SQ.ht,SQ.pdf],[SD.tum,SD.perels]),
+ S("selbst","m","Selbstüberprüfung und Reflexion","Selbsteinschätzung mit Kann-Liste","Den eigenen Stand zu Kompetenzen einschätzen und mit einem Beweis abgleichen.",
+  ["Ich lese die Kann-Aussagen und markiere: sicher, unsicher, noch nicht.","Ich suche für jede „sicher“-Aussage einen Beweis (Aufgabe lösen, erklären).","Ich wähle die „unsicher“-Aussage mit dem größten Nutzen als nächsten Schritt."],
+  "Zu Beginn eines Lernfeldes und vor Prüfungen; bei Lernenden, die ihren Stand falsch einschätzen.",
+  "Feed Up, Feed Back, Feed Forward nach Hattie und Timperley (2007): Wohin, wo stehe ich, wie weiter? Die Kann-Liste liefert die Antwort auf die zweite Frage.",
+  [56,31,15,21],[SQ.ht,SQ.zim],[SD.perels]),
+ S("buddy","m","Selbstüberprüfung und Reflexion","Lernbuddy","Zu zweit regelmäßig über Ziele, Fortschritt und Hindernisse sprechen und sich gegenseitig erinnern.",
+  ["Wir vereinbaren feste Zeiten (zum Beispiel 5 Minuten zu Stundenbeginn und -ende).","Jede Person nennt Ziel, Stand und nächsten Schritt.","Die andere Person stellt eine Frage, gibt keinen Ratschlag.","Wir halten die Vereinbarung fest."],
+  "Dauerhaft im Block; hilft besonders Lernenden, die sich schwer allein motivieren.",
+  "Tandems nach Wunsch bilden, nicht nach Leistung. Gib Fragekarten vor (Methode 45). Die Rolle ist begleitend, nicht korrigierend.",
+  [36,45,43,21],[SQ.pdf,SQ.zim],[SD.perels]),
+ S("organ","k","Organisation","Mindmap","Ein Thema mit Hauptästen und Unterästen so ordnen, dass Zusammenhänge sichtbar werden.",
+  ["Ich schreibe das Thema in die Mitte.","Ich ziehe Hauptäste für die wichtigsten Oberbegriffe.","Ich ergänze Unteräste, Beispiele und Verbindungen.","Ich erkläre die Mindmap einer anderen Person laut."],
+  "Beim Einstieg in ein neues Thema oder zum Wiederholen vor einer Prüfung.",
+  "Eine Mindmap ordnet, sie ersetzt kein Verstehen. Lass sie erklären (Feynman-Methode), dann zeigt sich, ob sie trägt.",
+  [39,47],[SQ.wild,SQ.pdf],[SD.sf]),
+ S("cornell","k","Organisation","Cornell-Methode","Notizen in drei Bereiche gliedern: Notizen, Stichworte oder Fragen am Rand, Zusammenfassung unten.",
+  ["Ich teile das Blatt: rechts breite Notizspalte, links schmale Spalte, unten ein Streifen.","Beim Lesen oder Zuhören schreibe ich rechts mit.","Danach schreibe ich links Stichworte oder Fragen zu den Notizen.","Unten fasse ich in zwei bis drei Sätzen zusammen. Zum Lernen decke ich rechts ab und beantworte die Fragen."],
+  "Bei Texten, Videos und Vorträgen, aus denen Lernende selbst Material machen.",
+  "Verbindet Organisation (Struktur) mit Wiederholung (Fragen links). Eine Vorlage zum Ausdrucken lohnt sich.",
+  [13,45,23],[SQ.pauk],[SD.mu1,SD.sf]),
+ S("mikro","k","Organisation","Mikroartikel","Ein Thema in einem kurzen, selbst geschriebenen Text von wenigen Sätzen erklären.",
+  ["Ich wähle einen Begriff oder ein Thema.","Ich schreibe in höchstens 80 Wörtern, was es ist, wie es funktioniert und ein Beispiel.","Ich lasse den Text von einer Person gegenlesen, die das Thema nicht kennt."],
+  "Zum Sichern von Ergebnissen, auch als Beweis für ein Ziel.",
+  "Ergebnisse lassen sich im Moodle-Kurs sammeln und zu einem gemeinsamen Glossar zusammenführen. Die Methode wird in der MMBbS-Übersicht als Organisationsstrategie geführt.",
+  [39,47,25],[SQ.pdf],[]),
+ S("pq4r","k","Elaboration","PQ4R und SQ3R","Einen Text in festen Schritten erarbeiten: Überblick, Fragen, Lesen, Nachdenken, Wiedergeben, Wiederholen.",
+  ["Preview: Überschriften und Bilder überfliegen.","Questions: Fragen zum Text aufschreiben.","Read: lesen und Antworten markieren.","Reflect: mit Vorwissen und Beispielen verknüpfen.","Recite: ohne Text laut zusammenfassen.","Review: Fragen nochmals beantworten."],
+  "Bei schwierigen Fachtexten und Lernfeldtexten.",
+  "PQ4R geht auf die ältere SQ3R-Methode zurück (Thomas & Robinson, 1972). Für schwache Leser: Texte kürzen und die Schritte als Checkliste ausgeben.",
+  [45,39,13],[SQ.tr,SQ.pdf],[SD.kb]),
+ S("concept","k","Elaboration","Concept Map","Begriffe als Knoten und Beziehungen als beschriftete Pfeile darstellen („führt zu“, „besteht aus“).",
+  ["Ich sammle Begriffe zum Thema.","Ich ordne sie vom Allgemeinen zum Besonderen.","Ich verbinde sie mit Pfeilen und schreibe jedes Mal ein Verb darauf.","Ich suche Querverbindungen, die mich überraschen."],
+  "Wenn Zusammenhänge verstanden werden sollen, nicht nur Begriffe.",
+  "Anders als bei der Mindmap tragen die Pfeile Aussagen. Das fördert Elaboration, also das Verknüpfen mit Vorwissen (Novak & Gowin, 1984).",
+  [39,47,3],[SQ.nov,SQ.pdf],[]),
+ S("feynman","k","Elaboration","Feynman-Methode","Ein Thema so einfach erklären, dass ein Laie es versteht, und Lücken dabei finden.",
+  ["Ich nenne das Thema und erkläre es mit eigenen, einfachen Worten.","Wo ich stocke, merke ich eine Lücke und lese gezielt nach.","Ich erkläre erneut und kürze Fachwörter weg.","Ich teste meine Erklärung an einer anderen Person."],
+  "Als Selbsttest nach dem Lernen und für den Beweis eines Ziels.",
+  "Passt zum Erklärvideo in 60 Sekunden (Methode 39). Die Selbsterklärung ist in der Forschung eine Technik mit mittlerer Nützlichkeit (Dunlosky et al., 2013).",
+  [39,14,13],[SQ.dun],[SD.kb,SD.sf,SD.aps]),
+ S("recall","k","Wiederholung","Active Recall (Abrufübung)","Wissen aus dem Gedächtnis abrufen statt es nur wieder anzusehen.",
+  ["Ich schließe das Material.","Ich schreibe auf oder sage laut, was ich weiß.","Ich vergleiche mit dem Material und markiere Lücken.","Ich übe die Lücken nochmals."],
+  "Nach jeder Lerneinheit und vor Prüfungen.",
+  "Abrufübung gehört mit verteiltem Üben zu den zwei Techniken mit hoher Nützlichkeit (Dunlosky et al., 2013). Wiederlesen und Markieren schneiden schlecht ab. Zeige das den Lernenden und lass sie es ausprobieren.",
+  [13,45,23,41],[SQ.dun,SQ.rk,SQ.wild],[SD.aps,SD.sf]),
+ S("spaced","k","Wiederholung","Spaced Repetition und Leitner-Karteikasten","Wiederholen in wachsenden Abständen, Gelerntes seltener, Schwieriges öfter.",
+  ["Ich schreibe Frage vorn, Antwort hinten auf Karten.","Ich lege alle Karten in Fach 1.","Richtig beantwortet: ein Fach weiter (seltener üben). Falsch: zurück in Fach 1.","Ich lege feste Tage für jedes Fach fest."],
+  "Für Vokabeln, Definitionen, Formeln, Fachbegriffe über Wochen.",
+  "Verteiltes Üben ist in der Forschung gut belegt (Dunlosky et al., 2013). Im Block hilft ein fester Wochenrhythmus; digital gibt es Karteikasten-Apps.",
+  [13,45,10],[SQ.dun,SQ.leit,SQ.ebb],[SD.mu2,SD.aps]),
+ S("sozial","k","Soziale Strategien","Lerntandem und Experten-Ecke","Gemeinsam lernen: erklären, nachfragen, sich gegenseitig abfragen.",
+  ["Wir legen fest, wer was erklärt.","Eine Person erklärt, die andere fragt nach.","Wir tauschen die Rollen.","Wir halten fest, was beide jetzt besser können."],
+  "Bei großen Leistungsunterschieden und vor Prüfungen.",
+  "Rollen klar vergeben, damit nicht eine Person alles macht. Erklären ist selbst eine kognitive Strategie, Fragen stellen übt Überwachung.",
+  [14,36,54,13,43],[SQ.pdf,SQ.wild],[]),
+ S("raum","r","Lernraum und Arbeitsplatz","Lernraum gestalten","Den Ort so wählen und einrichten, dass er zur Aufgabe passt: leise Zonen, Teamzonen, Material in Reichweite.",
+  ["Ich überlege: Brauche ich Ruhe oder Austausch?","Ich suche den passenden Platz und räume den Tisch frei.","Ich lege Material und Wasser bereit.","Ich notiere, wo es gut lief."],
+  "Zu Beginn der Arbeitsphase; bei Lernenden, die sich leicht ablenken.",
+  "Raumzonen (Methode 40) machen die Wahl sichtbar. Die Vorlage „Lernbericht“ fragt ausdrücklich nach dem Bearbeitungsraum, so entstehen Daten für das Gespräch.",
+  [40,62],[SQ.wild,SQ.pdf],[SD.perels]),
+ S("detox","r","Lernraum und Arbeitsplatz","Digital-Detox-Phase","Das Smartphone außer Sichtweite legen, damit Aufmerksamkeit frei wird.",
+  ["Ich lege das Handy in Flugmodus in die Tasche oder an einen Handy-Parkplatz.","Ich arbeite eine feste Zeit (zum Beispiel 25 Minuten).","In der Pause darf ich nachsehen."],
+  "Bei Fokus-Sprints, Prüfungsvorbereitung und tiefen Denkaufgaben.",
+  "Die Studie von Ward et al. (2017) fand, dass schon die Anwesenheit des eigenen Smartphones verfügbare Aufmerksamkeit senkt („Brain Drain“). Die Befunde sind diskutiert; probiere es als Experiment und lass die Gruppe selbst auswerten. Freiwillig starten, nicht verordnen.",
+  [62,10],[SQ.ward,SQ.pdf],[]),
+ S("info","r","Informationsmanagement","Informationen im Kurs ordnen (LMS, GoPilot-Kurs)","Aufgaben, Material, Abgaben und Notizen an einem festen Ort im Kurs verwalten.",
+  ["Ich kenne die Struktur des Kurses (Abschnitte, Aufgaben, Abgabe).","Ich lege meine Dateien nach einem festen Namensschema ab.","Ich prüfe einmal pro Woche, ob Fristen und Rückmeldungen offen sind."],
+  "Zu Beginn des Blocks und bei Lernenden, die Material suchen oder Abgaben verpassen.",
+  "Eine gemeinsame Kursstruktur im GoPilot-Kurs spart Rückfragen. Das Moodle-Plugin aus diesem Projekt kann die Lernbegleitung dort ergänzen.",
+  [43,57,38],[SQ.pdf],[]),
+ S("pomo","r","Zeitmanagement","Pomodoro-Technik","In festen Zeitblöcken arbeiten (zum Beispiel 25 Minuten) und danach eine kurze Pause machen.",
+  ["Ich wähle eine Aufgabe und stelle einen Timer.","Ich arbeite ohne Unterbrechung bis zum Signal.","Fünf Minuten Pause, Aufstehen, Trinken.","Nach vier Blöcken eine längere Pause."],
+  "Bei Aufschieben, Konzentrationsproblemen und langen Aufgaben.",
+  "Im Werkzeugkasten als Fokus-Sprints (Methode 10) vorhanden. Blocklänge individuell wählen lassen: 15, 25 oder 40 Minuten.",
+  [10,11,52],[SQ.cir,SQ.pdf],[]),
+ S("abc","r","Zeitmanagement","Prioritäten setzen (ABC und Eisenhower)","Aufgaben nach Wichtigkeit und Dringlichkeit sortieren und die wichtigste zuerst bearbeiten.",
+  ["Ich liste alle Aufgaben.","Ich markiere: A wichtig und dringend, B wichtig, C wenig wichtig.","Ich beginne mit A, plane B ein und prüfe C kritisch.","Ich passe die Liste morgen an."],
+  "Bei Überforderung und zu Wochenbeginn.",
+  "Passt zu „Wichtig oder dringend?“ (Methode 34) und „Muss, Soll, Kann“ (Methode 7).",
+  [34,7,33],[SQ.pdf],[]),
+ S("growth","r","Affektive Strategien","Growth Mindset: „noch nicht“","Fähigkeiten als entwickelbar sehen und Rückschläge als Information nutzen.",
+  ["Statt „Das kann ich nicht“ sage ich: „Das kann ich noch nicht.“","Ich frage: Was habe ich versucht? Was probiere ich als Nächstes?","Ich halte einen Lernfortschritt fest, auch einen kleinen."],
+  "Bei Frust, Aufgeben und Vergleichen mit anderen.",
+  "Lobe Anstrengung und Strategie, nicht Begabung. Die Wirksamkeit von Growth-Mindset-Interventionen fällt in Studien unterschiedlich aus, rechne mit kleinen Effekten und halte es als Haltung im Alltag statt als einmalige Aktion (Dweck, 2006).",
+  [63,46,48,20],[SQ.dweck,SQ.dr,SQ.pdf],[]),
+ S("fehler","r","Affektive Strategien","Positive Fehlerkultur","Fehler als Material für den nächsten Schritt behandeln, offen darüber sprechen und sie auswerten.",
+  ["Ich zeige einen eigenen Fehler und was ich daraus gelernt habe.","Wir suchen gemeinsam die Ursache, ohne Schuld.","Wir halten fest: Das mache ich nächstes Mal anders."],
+  "Dauerhaft als Gruppenkultur; besonders vor Tests.",
+  "Als Lernbegleitung machst du es vor. Methoden: Nützlicher Fehler (46) und Fehler-Detektiv (37).",
+  [46,37,26],[SQ.dr,SQ.ht,SQ.pdf],[SD.perels])
+];
+var STR_CACHE=null;
+function ownStr(){return lsGet("gp-strategien-v1",[])}
+function allStr(){return STR.concat(ownStr())}
+function strOf(id){return allStr().filter(function(s){return s.id===id})[0]}
+function strForMet(mid){return allStr().filter(function(s){return (s.m||[]).indexOf(mid)>=0})}
+var WSTR={1:["visioning","smart"],2:["smart","planen","abc"],3:["pomo","raum","detox","cornell"],4:["reflex","buddy","growth","selbst"],5:["reflex","recall","fehler"]};
+function strBtns(ids){return ids.map(function(id){var s=strOf(id);return s?'<button class="btn sm sec" data-act="gostr" data-id="'+esc(id)+'">'+esc(s.name)+"</button>":""}).join("")}
+function srcHtml(s){
+  var a=(s.a||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join(""),d=(s.d||[]).map(function(x){var ok=/^https?:\/\//i.test(x.u||"");return"<li>"+(ok?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer">'+esc(x.t||x.u)+"</a>":esc(x.t||x.u))+(x.d?' <span class="mut">(Abruf '+esc(x.d)+")</span>":"")+"</li>"}).join("");
+  return'<div class="srcs"><div><h3>Analoge Quellen</h3>'+(a?"<ul>"+a+"</ul>":'<p class="mut">Keine angegeben.</p>')+'</div><div><h3>Digitale Quellen</h3>'+(d?"<ul>"+d+"</ul>":'<p class="mut">Keine angegeben.</p>')+'<p class="mut">Links zuletzt geprüft am 01.12.2026.</p></div></div>'
+}
+function strCard(s){
+  var own=String(s.id).indexOf("u")===0&&s.own;
+  return'<details class="m" id="s-'+esc(s.id)+'"><summary><span class="sc sc-'+s.cat+'">'+s.cat.toUpperCase()+'</span><b>'+esc(s.name)+'</b><span class="pill gr">'+esc(s.sub)+"</span>"+(own?'<span class="pill">Eigene</span>':"")+'</summary><div class="in"><p>'+esc(s.kurz)+'</p><h3>So geht es (für Lernende)</h3><ol>'+li(s.wie||[])+'</ol><p><b>Wann:</b> '+esc(s.wann||"")+'</p><p><b>Für dich als Lernbegleitung:</b> '+esc(s.gp||"")+'</p>'+((s.m&&s.m.length)?'<h3>Passende Methoden</h3><div class="row">'+s.m.map(function(id){var x=met(id);return x?'<button class="btn sm sec" data-act="gomet" data-id="'+id+'">'+esc(x.name)+"</button>":""}).join("")+"</div>":"")+srcHtml(s)+(own?'<div class="row" style="margin-top:8px"><button class="btn sm sec" data-act="sdel" data-id="'+esc(s.id)+'">Diese Strategie löschen</button></div>':"")+"</div></details>"
+}
+function vStr(){
+  var all=allStr(),h='<h2>Lernstrategien</h2><p class="lead">Lernstrategien helfen Lernenden, ihren Lernprozess gezielt zu steuern. Die Einteilung folgt dem Überblick der MMBbS: Primärstrategien (kognitiv und metakognitiv) und Stützstrategien (Ressourcenmanagement). Methoden sind die konkreten Werkzeuge innerhalb einer Strategie.</p>';
+  h+='<div class="chips" role="group" aria-label="Kategorie"><button data-act="sc" data-v="" aria-pressed="'+(V.sc==="")+'">Alle ('+all.length+')</button>'+["m","k","r"].map(function(c){return'<button data-act="sc" data-v="'+c+'" aria-pressed="'+(V.sc===c)+'">'+SCAT[c]+" ("+all.filter(function(s){return s.cat===c}).length+")</button>"}).join("")+"</div>";
+  ["m","k","r"].forEach(function(c){
+    if(V.sc&&V.sc!==c)return;
+    h+='<h2>'+SCAT[c]+'</h2><p>'+esc(SCATD[c])+'</p>';
+    SUB[c].forEach(function(sb){var L=all.filter(function(s){return s.cat===c&&s.sub===sb});h+='<h3 class="sub">'+esc(sb)+'</h3>'+(L.length?L.map(strCard).join(""):'<p class="mut">Noch keine Strategie. Füge unten eine hinzu.</p>')});
+    var extra=all.filter(function(s){return s.cat===c&&SUB[c].indexOf(s.sub)<0});if(extra.length)h+='<h3 class="sub">Weitere</h3>'+extra.map(strCard).join("");
+  });
+  h+='<div class="card acc"><h3>Wie belegt sind diese Strategien?</h3><p>Nicht jede Technik wirkt gleich gut. Die Übersichtsarbeit von Dunlosky et al. (2013) bewertete zehn Lerntechniken: Abrufübung und verteiltes Üben erhielten die höchste Nützlichkeit, Markieren und Wiederlesen die niedrigste. Nutze das, um mit Lernenden zu überprüfen, was bei ihnen tatsächlich wirkt.</p><p class="mut">Hinweis: Viele Methoden im Werkzeugkasten sind erprobte Praxis und nicht einzeln untersucht. Die Quellen zeigen jeweils, worauf die Beschreibung beruht.</p></div>';
+  h+=strForm();
+  return h
+}
+function optList(arr,sel){return arr.map(function(x){return'<option value="'+esc(x)+'"'+(x===sel?" selected":"")+'>'+esc(x)+"</option>"}).join("")}
+function rowA(){return'<div class="srow" data-r="a"><input type="text" placeholder="Autor/in (Nachname, Vorname)" aria-label="Autor/in"><input type="text" placeholder="Jahr" aria-label="Jahr" style="max-width:90px"><input type="text" placeholder="Titel" aria-label="Titel"><input type="text" placeholder="Verlag, Ort, Seiten" aria-label="Verlag, Ort, Seiten"><button class="btn sm sec" data-act="srow" type="button" aria-label="Zeile entfernen">Entfernen</button></div>'}
+function rowD(){return'<div class="srow" data-r="d"><input type="text" placeholder="Titel der Seite" aria-label="Titel der Seite"><input type="url" placeholder="https://…" aria-label="Link"><input type="text" placeholder="Abruf (TT.MM.JJJJ)" aria-label="Abrufdatum" style="max-width:150px"><button class="btn sm sec" data-act="srow" type="button" aria-label="Zeile entfernen">Entfernen</button></div>'}
+function strForm(){
+  var n=ownStr().length;
+  return'<h2>Eigene Strategie hinzufügen</h2><div class="card" id="sform"><p>Ergänze Strategien aus deiner Praxis oder Literatur. Sie werden in diesem Browser gespeichert und erscheinen oben in der passenden Kategorie. Mit Export und Import kannst du sie sichern oder an Kolleginnen und Kollegen weitergeben.</p>'+
+  '<label for="sf-name">Name der Strategie *</label><input type="text" id="sf-name" maxlength="120">'+
+  '<div class="two"><div><label for="sf-cat">Kategorie *</label><select id="sf-cat">'+["m","k","r"].map(function(c){return'<option value="'+c+'">'+SCAT[c]+"</option>"}).join("")+'</select></div><div><label for="sf-sub">Unterkategorie *</label><select id="sf-sub">'+optList(SUB.m)+'</select></div></div>'+
+  '<label for="sf-kurz">Kurzbeschreibung *</label><textarea id="sf-kurz" style="min-height:60px"></textarea>'+
+  '<label for="sf-wie">Ablauf, ein Schritt pro Zeile</label><textarea id="sf-wie" style="min-height:90px"></textarea>'+
+  '<label for="sf-wann">Wann eignet sie sich?</label><input type="text" id="sf-wann">'+
+  '<label for="sf-gp">Einsatz in GoPilot, Hinweise für die Lernbegleitung</label><textarea id="sf-gp" style="min-height:60px"></textarea>'+
+  '<label for="sf-m">Passende Methoden (Mehrfachauswahl mit Strg oder Cmd)</label><select id="sf-m" multiple size="6">'+MET.map(function(m){return'<option value="'+m.id+'">'+m.id+" "+esc(m.name)+"</option>"}).join("")+'</select>'+
+  '<h3 style="margin-top:14px">Analoge Quellen (Literatur)</h3><div id="sf-a">'+rowA()+'</div><button class="btn sm sec" data-act="saddsrc" data-v="a" type="button">Weitere analoge Quelle</button>'+
+  '<h3 style="margin-top:14px">Digitale Quellen (Websites, Links)</h3><div id="sf-d">'+rowD()+'</div><button class="btn sm sec" data-act="saddsrc" data-v="d" type="button">Weitere digitale Quelle</button>'+
+  '<div class="row" style="margin-top:14px"><button class="btn" data-act="ssave" type="button">Strategie speichern</button></div><p class="mut" id="sf-msg" role="status"></p></div>'+
+  '<div class="card"><h3>Sichern und teilen ('+n+' eigene)</h3><div class="row"><button class="btn sm sec" data-act="sexp" type="button">Eigene Strategien kopieren (JSON)</button></div><label for="sf-imp">Import: JSON hier einfügen</label><textarea id="sf-imp" style="min-height:60px"></textarea><div class="row" style="margin-top:8px"><button class="btn sm sec" data-act="simp" type="button">Importieren</button></div></div>'
+}
+function sSave(){
+  var g=function(i){return(document.getElementById(i).value||"").trim()},msg=$("#sf-msg");
+  var name=g("sf-name"),kurz=g("sf-kurz"),cat=g("sf-cat"),sub=g("sf-sub");
+  if(!name||!kurz){msg.textContent="Bitte Name und Kurzbeschreibung ausfüllen.";return}
+  var a=[],d=[],bad=false;
+  document.querySelectorAll("#sf-a .srow").forEach(function(r){var i=r.querySelectorAll("input"),au=i[0].value.trim(),j=i[1].value.trim(),t=i[2].value.trim(),v=i[3].value.trim();if(!(au||t))return;a.push((au?au:"")+(j?" ("+j+")":"")+(t?": "+t+".":"")+(v?" "+v:""))});
+  document.querySelectorAll("#sf-d .srow").forEach(function(r){var i=r.querySelectorAll("input"),t=i[0].value.trim(),u=i[1].value.trim(),ab=i[2].value.trim();if(!(t||u))return;if(u&&!/^https?:\/\//i.test(u)){bad=true;return}d.push({t:t||u,u:u,d:ab})});
+  if(bad){msg.textContent="Links müssen mit http:// oder https:// beginnen.";return}
+  var ms=[].slice.call(document.getElementById("sf-m").selectedOptions).map(function(o){return+o.value});
+  var o={id:"u"+Date.now(),own:true,cat:cat,sub:sub,name:name,kurz:kurz,wie:g("sf-wie").split("\n").map(function(x){return x.trim()}).filter(Boolean),wann:g("sf-wann"),gp:g("sf-gp"),m:ms,a:a,d:d};
+  var L=ownStr();L.push(o);lsSet("gp-strategien-v1",L);V.sc=cat;render();var e=document.getElementById("s-"+o.id);if(e){e.open=true;e.scrollIntoView({block:"center"})}toast("Strategie gespeichert")
+}
+function sImport(){
+  var t=$("#sf-imp").value.trim(),msg=$("#sf-msg");if(!t)return;
+  try{var arr=JSON.parse(t);if(!Array.isArray(arr))throw 0;var L=ownStr(),n=0;
+   arr.forEach(function(x){if(!x||typeof x.name!=="string"||!SCAT[x.cat])return;var id="u"+Date.now()+"-"+n;n++;
+    var d=(Array.isArray(x.d)?x.d:[]).filter(function(y){return y&&/^https?:\/\//i.test(y.u||"")}).map(function(y){return{t:String(y.t||y.u),u:String(y.u),d:String(y.d||"")}});
+    L.push({id:id,own:true,cat:x.cat,sub:String(x.sub||SUB[x.cat][0]),name:String(x.name),kurz:String(x.kurz||""),wie:(Array.isArray(x.wie)?x.wie:[]).map(String),wann:String(x.wann||""),gp:String(x.gp||""),m:(Array.isArray(x.m)?x.m:[]).map(Number).filter(function(k){return met(k)}),a:(Array.isArray(x.a)?x.a:[]).map(String),d:d})});
+   lsSet("gp-strategien-v1",L);render();toast(n+" Strategien importiert")}catch(e){msg.textContent="Das war kein gültiges JSON."}
+}
+
 /* ---------------- Ansichten ---------------- */
-var V={view:"faden",fw:0,fz:"",fmin:0,q:"",kt:"ziele",kd:"k",kf:"dual"};
-var VIEWS=[["faden","Roter Faden"],["methoden","Methoden"],["finder","Problem-Finder"],["wenndann","Wenn–dann"],["gespraech","Gespräch und Rolle"],["vorlagen","Vorlagen"],["planer","Planung"],["check","Mein Selbst-Check"]];
+var V={view:"faden",fw:0,fz:"",fmin:0,q:"",kt:"ziele",kd:"k",kf:"dual",sc:""};
+var VIEWS=[["faden","Roter Faden"],["methoden","Methoden"],["strategien","Lernstrategien"],["finder","Problem-Finder"],["wenndann","Wenn–dann"],["gespraech","Gespräch und Rolle"],["vorlagen","Vorlagen"],["planer","Planung"],["check","Mein Selbst-Check"]];
 function nav(){$("#nav").innerHTML=VIEWS.map(function(v){return'<button data-act="view" data-v="'+v[0]+'" aria-current="'+(V.view===v[0])+'">'+v[1]+"</button>"}).join("")}
-function render(){nav();$("#main").innerHTML=({faden:vFaden,methoden:vMet,finder:vFinder,wenndann:vWenn,gespraech:vGespraech,vorlagen:vVor,planer:vPlan,check:vCheck})[V.view]();if(V.view==="vorlagen")fillVor();if(V.view==="planer")calcZeit()}
+function render(){nav();$("#main").innerHTML=({faden:vFaden,methoden:vMet,strategien:vStr,finder:vFinder,wenndann:vWenn,gespraech:vGespraech,vorlagen:vVor,planer:vPlan,check:vCheck})[V.view]();if(V.view==="vorlagen")fillVor();if(V.view==="planer")calcZeit()}
 
 function vFaden(){
   var h='<h2>Der rote Faden: Warum, Wohin, Los, Wie läuft’s, Wow</h2><p class="lead">Ein GoPilot-Tag und der ganze Block folgen demselben Weg. Wenn du dich im Alltag verlierst, frag dich: An welchem Schritt sind wir gerade?</p>';
-  h+='<div class="thread">'+W.map(function(w){return'<div class="step s'+w.n+'"><div class="num">'+w.n+'</div><div class="body"><h3>'+w.t+" – "+w.s+'</h3><p><i>'+esc(w.o)+'</i></p><div class="kv"><b>Wann</b><span>'+esc(w.tag)+'</span><b>Deine Rolle</b><span>'+esc(w.du)+'</span><b>Ziel für die SuS</b><span>'+esc(w.sus)+'</span><b>Merksatz</b><span>'+esc(w.merk)+'</span></div><div class="row" style="margin-top:8px"><button class="btn sm sec" data-act="tomet" data-w="'+w.n+'">Methoden zu diesem Schritt</button></div></div></div>'}).join("")+"</div>";
+  h+='<div class="thread">'+W.map(function(w){return'<div class="step s'+w.n+'"><div class="num">'+w.n+'</div><div class="body"><h3>'+w.t+" – "+w.s+'</h3><p><i>'+esc(w.o)+'</i></p><div class="kv"><b>Wann</b><span>'+esc(w.tag)+'</span><b>Deine Rolle</b><span>'+esc(w.du)+'</span><b>Ziel für die SuS</b><span>'+esc(w.sus)+'</span><b>Merksatz</b><span>'+esc(w.merk)+'</span></div><div class="row" style="margin-top:8px"><button class="btn sm sec" data-act="tomet" data-w="'+w.n+'">Methoden zu diesem Schritt</button></div><div class="stb"><b>Lernstrategien:</b></div><div class="row" style="margin-top:4px">'+strBtns(WSTR[w.n])+'</div></div></div>'}).join("")+"</div>";
   h+='<h2>Was Menschen motiviert</h2><p>Die Selbstbestimmungstheorie (Deci und Ryan) beschreibt drei Grundbedürfnisse. Wo sie erfüllt sind, entsteht Motivation von innen, und mit ihr oft auch Spaß. Das ist die Brille, durch die alle Methoden hier gewählt sind.</p><div class="grid"><div class="card"><h3>Autonomie</h3><p>Ich entscheide mit. Ich habe Wahl und verstehe, wofür.</p><p class="mut">In GoPilot: Ziele selbst setzen, Muss-Soll-Kann wählen, Warum-Satz.</p></div><div class="card"><h3>Kompetenz</h3><p>Ich merke, dass ich etwas kann und besser werde.</p><p class="mut">In GoPilot: Beweisziele, Exit-Ticket, Stufen, Erfolgswand.</p></div><div class="card"><h3>Zugehörigkeit</h3><p>Ich gehöre dazu und werde gesehen.</p><p class="mut">In GoPilot: Name, Dank und Applaus, Coach-Rolle, Tandem.</p></div></div>';
   h+='<div class="card acc"><h3>Fünf Grundsätze für dich als Lernbegleitung</h3><ol><li><b>Beziehung vor Kontrolle.</b> Wer sich gesehen fühlt, arbeitet freiwillig mehr.</li><li><b>Fragen vor Antworten, aber mit Impuls.</b> Aktivieren heißt nicht allein lassen.</li><li><b>Wahl geben, wo es geht.</b> Auch eine kleine Wahl stärkt Autonomie.</li><li><b>Fortschritt sichtbar machen.</b> Was nicht gesehen wird, motiviert nicht.</li><li><b>Fehler sind Material.</b> Sprich über sie wie über Zwischenstände.</li></ol><p class="mut">Hattie unterscheidet Aktivator und Moderator: Aktivierende Lehrpersonen, die klar führen und Rückmeldung geben, wirken deutlich stärker als reine Moderatoren. Begleiten heißt also nicht Zurücklehnen.</p></div>';
   h+='<h2>Der Block im Überblick</h2><p>Zehn Tage, grob in drei Abschnitte. Im Block-Planer wählst du die Methoden für jeden Tag.</p><div class="grid"><div class="card"><h3>Tag 1 bis 4: Ankommen und Sinn</h3><p>Warum klären, Rhythmus und Hilfe-Kultur aufbauen, erste Erfolge sammeln.</p></div><div class="card"><h3>Tag 5: Zwischenbilanz</h3><p>Retro, Ziele nachjustieren, Erfolge sichtbar machen.</p></div><div class="card"><h3>Tag 6 bis 10: Vertiefen, beweisen, feiern</h3><p>Coach-Tag, eigene Herausforderung, Beweisen (Test nach eurem Plan), Rückblick und Stolz.</p></div></div>';
@@ -522,8 +776,9 @@ function chips(name,vals,cur,labelFn){return'<div class="chips" role="group" ari
 function filtered(){return MET.filter(function(m){
   if(V.fw&&m.w!==V.fw)return false;if(V.fz&&m.z.indexOf(V.fz)<0)return false;if(V.fmin&&m.min>V.fmin)return false;
   if(V.q){var t=(m.name+" "+m.kurz+" "+m.s.join(" ")+" "+m.i.join(" ")).toLowerCase();if(t.indexOf(V.q.toLowerCase())<0)return false}return true})}
+function strLine(mid){var L=strForMet(mid);return L.length?'<div class="stb"><b>Lernstrategien:</b> <span class="row" style="display:inline-flex">'+strBtns(L.map(function(x){return x.id}))+"</span></div>":""}
 function card(m){var wph=W[m.w-1];
-  return'<details class="m" id="m'+m.id+'"><summary><span class="w w'+m.w+'" title="'+wph.t+'">'+m.w+'</span><b>'+esc(m.name)+'</b><span class="pill">'+m.min+' Min</span><span class="pill gr">'+esc(m.wer)+'</span></summary><div class="in"><p>'+esc(m.kurz)+'</p><h3>Ablauf</h3><ol>'+m.s.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ol><h3>Impulsfragen</h3>'+m.i.map(function(x){return'<div class="q">'+esc(x)+"</div>"}).join("")+'<p class="mut"><b>Material:</b> '+esc(m.m)+' · <b>Phase:</b> '+wph.t+' · <b>Ziele:</b> '+m.z.join(", ")+' · <span class="src">'+esc(m.q)+"</span></p></div></details>"}
+  return'<details class="m" id="m'+m.id+'"><summary><span class="w w'+m.w+'" title="'+wph.t+'">'+m.w+'</span><b>'+esc(m.name)+'</b><span class="pill">'+m.min+' Min</span><span class="pill gr">'+esc(m.wer)+'</span></summary><div class="in"><p>'+esc(m.kurz)+'</p><h3>Ablauf</h3><ol>'+m.s.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ol><h3>Impulsfragen</h3>'+m.i.map(function(x){return'<div class="q">'+esc(x)+"</div>"}).join("")+'<p class="mut"><b>Material:</b> '+esc(m.m)+' · <b>Phase:</b> '+wph.t+' · <b>Ziele:</b> '+m.z.join(", ")+' · <span class="src">'+esc(m.q)+"</span></p>"+strLine(m.id)+"</div></details>"}
 function vMet(){
   var L=filtered();
   var h='<h2>Methodenkarten</h2><p>'+MET.length+' Methoden, geordnet nach den fünf Schritten. Filtere nach Phase, Ziel und Dauer.</p>';
@@ -558,6 +813,7 @@ function vFinder(){
   h+='<div class="card"><h3>Das kannst du tun ('+esc(KTIMES[V.kd])+')</h3><ul>'+li(t.m[V.kd])+'</ul></div>';
   h+='<div class="card"><h3>Fragen, die du stellen kannst</h3>'+t.q.map(function(x){return'<div class="q">'+esc(x)+"</div>"}).join("")+'</div>';
   h+='<div class="card"><p>'+esc(KFORM[V.kf])+'</p></div>';
+  h+='<div class="card"><h3>Passende Lernstrategien</h3><p class="mut">Strategien, die Lernende hier selbst einsetzen können.</p><div class="row">'+strBtns(t.str)+"</div></div>";
   h+='<div class="card"><h3>Passende Methodenkarten</h3><div class="row">'+t.cards.map(function(id){return'<button class="btn sm sec" data-act="gomet" data-id="'+id+'">'+esc(met(id).name)+"</button>"}).join("")+"</div></div>";
   return h
 }
@@ -590,7 +846,8 @@ function planBlock(){
     return'<td><select data-act="plan" data-i="'+i+'" data-j="'+j+'" aria-label="Tag '+(i+1)+", "+w.t+'">'+opts+'</select><a href="#" data-act="gomet" data-id="'+PLAN[i][j]+'" class="mut">Karte öffnen</a></td>'}).join("")+"</tr>"});
   return h+"</table></div>"
 }
-function vPlan(){return planBlock()+fahrplan()+zeitplaner()}
+function vPlan(){return planBlock()+strPlan()+fahrplan()+zeitplaner()}
+function strPlan(){return'<div class="card"><h3>Strategie der Woche</h3><p>Wähle mit den Lernenden eine Strategie, die sie eine Woche lang ausprobieren: eine metakognitive (planen, prüfen), eine kognitive (lernen, merken) oder eine aus dem Ressourcenmanagement (Zeit, Raum, Haltung). Die Vorlage „Strategie-Experiment“ hilft beim Auswerten.</p><div class="row">'+strBtns(["planen","recall","pomo","raum","growth"])+'<button class="btn sm sec" data-act="vorlink" data-id="t17">Vorlage Strategie-Experiment</button><button class="btn sm sec" data-act="vorlink" data-id="t16">Vorlage Lernbericht</button></div></div>'}
 function planText(){return TAGE.map(function(t,i){return"Tag "+(i+1)+": "+t.t+"\n"+W.map(function(w,j){return"  "+w.n+" "+w.t+": "+met(PLAN[i][j]).name}).join("\n")}).join("\n\n")}
 function vCheck(){
   var a=lsGet("gp-check-v1",{});
@@ -609,10 +866,19 @@ document.addEventListener("click",function(ev){
     case"view":V.view=el.dataset.v;render();window.scrollTo(0,0);break;
     case"tomet":V.view="methoden";V.fw=+el.dataset.w;V.fz="";V.fmin=0;V.q="";render();window.scrollTo(0,0);break;
     case"gomet":V.view="methoden";V.fw=0;V.fz="";V.fmin=0;V.q="";render();var d=$("#m"+el.dataset.id);if(d){d.open=true;d.scrollIntoView({block:"center"})}break;
+    case"sc":V.sc=el.dataset.v;render();break;
+    case"gostr":V.view="strategien";V.sc="";render();var sd=document.getElementById("s-"+el.dataset.id);if(sd){sd.open=true;sd.scrollIntoView({block:"center"})}break;
+    case"saddsrc":var cn=document.getElementById("sf-"+el.dataset.v);cn.insertAdjacentHTML("beforeend",el.dataset.v==="a"?rowA():rowD());break;
+    case"srow":var rw=el.closest(".srow");if(rw.parentNode.children.length>1)rw.remove();else rw.querySelectorAll("input").forEach(function(x){x.value=""});break;
+    case"ssave":sSave();break;
+    case"sdel":if(el.dataset.confirm!=="1"){el.dataset.confirm="1";el.textContent="Wirklich löschen? Nochmal klicken";break}lsSet("gp-strategien-v1",ownStr().filter(function(x){return x.id!==el.dataset.id}));render();toast("Gelöscht");break;
+    case"sexp":copyText(JSON.stringify(ownStr(),null,1));break;
+    case"simp":sImport();break;
     case"kx":V[el.dataset.key]=el.dataset.v;render();break;
     case"fw":V.fw=+el.dataset.v;render();break;
     case"fz":V.fz=el.dataset.v;render();break;
     case"fmin":V.fmin=+el.dataset.v;render();break;
+    case"vorlink":V.view="vorlagen";V.vor=el.dataset.id;render();window.scrollTo(0,0);break;
     case"vor":V.vor=el.dataset.id;fillVor();break;
     case"reset":fillVor();break;
     case"copy":copyText($("#vtext").value);break;
@@ -623,7 +889,7 @@ document.addEventListener("click",function(ev){
     case"chk":var c=lsGet("gp-check-v1",{});c[el.dataset.i]=+el.dataset.n;lsSet("gp-check-v1",c);render();break;
   }
 });
-document.addEventListener("change",function(ev){var el=ev.target;if(el.dataset&&el.dataset.c){var d=lsGet("gp-fahrplan-v1",{});d[el.dataset.c]=el.checked;lsSet("gp-fahrplan-v1",d);var all=document.querySelectorAll("[data-c]"),n=0;all.forEach(function(x){if(x.checked)n++});$("#fpp").value=n;$("#fpn").innerHTML="<b>"+n+" von "+all.length+" Schritten erledigt</b>";return}if(el.dataset&&el.dataset.act==="plan"){PLAN[+el.dataset.i][+el.dataset.j]=+el.value;lsSet("gp-plan-v1",PLAN);render()}});
+document.addEventListener("change",function(ev){var el=ev.target;if(el.dataset&&el.dataset.c){var d=lsGet("gp-fahrplan-v1",{});d[el.dataset.c]=el.checked;lsSet("gp-fahrplan-v1",d);var all=document.querySelectorAll("[data-c]"),n=0;all.forEach(function(x){if(x.checked)n++});$("#fpp").value=n;$("#fpn").innerHTML="<b>"+n+" von "+all.length+" Schritten erledigt</b>";return}if(el.id==="sf-cat"){document.getElementById("sf-sub").innerHTML=optList(SUB[el.value]);return}if(el.dataset&&el.dataset.act==="plan"){PLAN[+el.dataset.i][+el.dataset.j]=+el.value;lsSet("gp-plan-v1",PLAN);render()}});
 document.addEventListener("input",function(ev){var el=ev.target;
   if(el.id==="za"||el.id==="zb"||el.id==="zc"){calcZeit();return}
   if(el.id==="q"){V.q=el.value;var L=filtered();$("#mlist").innerHTML=L.map(card).join("");$("#cnt").textContent=L.length+" Treffer"}
