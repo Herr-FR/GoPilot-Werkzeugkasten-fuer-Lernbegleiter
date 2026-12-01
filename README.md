@@ -20,6 +20,7 @@ Der Werkzeugkasten unterstützt Lehrkräfte, die Lernende in selbstorganisierten
 | --- | --- |
 | Roter Faden | Fünf Schritte für jeden Tag und den ganzen Block: Warum, Wohin, Los, Wie läuft's, Wow. Dazu Grundsätze für die Begleitung. |
 | Lernstrategien | 23 Strategien in den drei Gruppen Metakognitive, Kognitive und Ressourcenmanagement-Strategien (Taxonomie der MMBbS), jeweils mit Ablauf, Hinweisen für die Lernbegleitung, passenden Methoden sowie analogen und digitalen Quellen. Über ein Formular fügst du eigene Strategien mit Quellenangaben hinzu (lokal gespeichert, Export und Import als JSON). Die Strategien sind auch bei Methoden, im Problem-Finder, im Roten Faden und in der Planung verlinkt. |
+| Sicherung | Sicherung aller Eingaben (eigene Strategien, Planer, Fahrplan, Selbst-Check, Stolzmoment) als JSON-Datei, Wiederherstellung mit Vorschau (zusammenführen oder ersetzen), Hinweis nach 14 Tagen ohne Sicherung, Löschen aller lokalen Daten. |
 | Methoden | 63 Methodenkarten mit Ablauf, Impulsfragen, Material und Quelle. Filter nach Phase, Ziel, Dauer und Stichwort. |
 | Problem-Finder | Aus dem Lernbegleiter-Kompass: Du wählst eine Situation (Ziele und Planung, Dranbleiben, Reflexion und Feedback, große Unterschiede), die verfügbare Zeit und die Schulform. Du bekommst typische Anzeichen, Handlungsideen, Fragen und passende Methodenkarten. |
 | Wenn–dann | Acht typische Situationen („Ich habe keine Lust“, „Das bringt doch eh nichts“, …) mit Deutung, Formulierungen und passenden Methoden. |
